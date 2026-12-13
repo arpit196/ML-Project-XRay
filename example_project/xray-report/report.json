@@ -1,0 +1,528 @@
+{
+  "project": "example_project",
+  "root": "/mnt/c/Users/raied/Downloads/ml-project-xray-v05/ml-project-xray-v05/example_project",
+  "files": [
+    {
+      "cells": [
+        {
+          "cell": 2,
+          "heading": "Explore shipment data",
+          "execution_count": null,
+          "defines": [
+            "clean_shipments",
+            "pd",
+            "raw"
+          ],
+          "uses": [],
+          "calls": [
+            "pd.read_csv",
+            "print"
+          ],
+          "depends_on": [],
+          "file_reads": [
+            "data/raw/shipments.csv"
+          ],
+          "file_writes": [],
+          "warnings": [],
+          "complexity_score": 1,
+          "selection_reasons": [
+            "Loads an external dataset or artifact"
+          ],
+          "static_brief": "Loads data/raw/shipments.csv",
+          "explanation_status": "skipped"
+        },
+        {
+          "cell": 3,
+          "heading": "Explore shipment data",
+          "execution_count": null,
+          "defines": [
+            "clean",
+            "total_rows"
+          ],
+          "uses": [
+            "raw"
+          ],
+          "calls": [
+            "len",
+            "raw.dropna"
+          ],
+          "depends_on": [
+            {
+              "cell": 2,
+              "symbols": [
+                "raw"
+              ]
+            }
+          ],
+          "file_reads": [],
+          "file_writes": [],
+          "warnings": [],
+          "complexity_score": 0,
+          "selection_reasons": [],
+          "static_brief": "Cleans or filters data",
+          "explanation_status": "skipped"
+        },
+        {
+          "cell": 4,
+          "heading": "Explore shipment data",
+          "execution_count": null,
+          "defines": [
+            "preview"
+          ],
+          "uses": [
+            "clean",
+            "total_rows"
+          ],
+          "calls": [
+            "clean.head",
+            "print"
+          ],
+          "depends_on": [
+            {
+              "cell": 3,
+              "symbols": [
+                "clean",
+                "total_rows"
+              ]
+            }
+          ],
+          "file_reads": [],
+          "file_writes": [],
+          "warnings": [],
+          "complexity_score": 0,
+          "selection_reasons": [],
+          "static_brief": "Defines preview",
+          "explanation_status": "skipped"
+        }
+      ],
+      "path": "notebooks/01_explore.ipynb",
+      "kind": "notebook",
+      "imports": [
+        "pandas"
+      ],
+      "local_imports": [
+        "scripts/preprocess.py"
+      ],
+      "reads": [
+        "data/raw/shipments.csv"
+      ],
+      "writes": [],
+      "functions": [],
+      "function_docs": [],
+      "classes": [],
+      "headings": [
+        "Explore shipment data"
+      ],
+      "metadata": {
+        "code_cells": 3,
+        "original_cell_indices": [
+          2,
+          3,
+          4
+        ],
+        "markdown_headings": [
+          "Explore shipment data"
+        ],
+        "notebook_description": "Review source dataset and basic quality checks."
+      },
+      "warnings": [],
+      "llm_summary": "This Jupyter Notebook is designed to explore and clean shipment data. It starts by loading the raw shipment data from a CSV file, then cleans the data by removing rows with missing values in the 'delivered' column. The notebook calculates the total number of clean rows and provides a preview of the first three rows of the cleaned data."
+    },
+    {
+      "cells": [
+        {
+          "cell": 2,
+          "heading": "Train and evaluate",
+          "execution_count": null,
+          "defines": [
+            "clean",
+            "pd",
+            "train_model"
+          ],
+          "uses": [],
+          "calls": [
+            "pd.read_csv",
+            "print"
+          ],
+          "depends_on": [],
+          "file_reads": [
+            "data/processed/shipments_clean.csv"
+          ],
+          "file_writes": [],
+          "warnings": [],
+          "complexity_score": 1,
+          "selection_reasons": [
+            "Loads an external dataset or artifact"
+          ],
+          "static_brief": "Loads data/processed/shipments_clean.csv",
+          "explanation_status": "skipped"
+        },
+        {
+          "cell": 3,
+          "heading": "Train and evaluate",
+          "execution_count": null,
+          "defines": [
+            "features",
+            "target"
+          ],
+          "uses": [
+            "clean"
+          ],
+          "calls": [],
+          "depends_on": [
+            {
+              "cell": 2,
+              "symbols": [
+                "clean"
+              ]
+            }
+          ],
+          "file_reads": [],
+          "file_writes": [],
+          "warnings": [],
+          "complexity_score": 0,
+          "selection_reasons": [],
+          "static_brief": "Selects or indexes data",
+          "explanation_status": "skipped"
+        },
+        {
+          "cell": 4,
+          "heading": "Train and evaluate",
+          "execution_count": null,
+          "defines": [],
+          "uses": [
+            "features",
+            "target"
+          ],
+          "calls": [
+            "len",
+            "print"
+          ],
+          "depends_on": [
+            {
+              "cell": 3,
+              "symbols": [
+                "features",
+                "target"
+              ]
+            }
+          ],
+          "file_reads": [],
+          "file_writes": [],
+          "warnings": [],
+          "complexity_score": 0,
+          "selection_reasons": [],
+          "static_brief": "Calls len, print",
+          "explanation_status": "skipped"
+        }
+      ],
+      "path": "notebooks/02_model.ipynb",
+      "kind": "notebook",
+      "imports": [
+        "pandas"
+      ],
+      "local_imports": [
+        "scripts/train.py"
+      ],
+      "reads": [
+        "data/processed/shipments_clean.csv"
+      ],
+      "writes": [],
+      "functions": [],
+      "function_docs": [],
+      "classes": [],
+      "headings": [
+        "Train and evaluate"
+      ],
+      "metadata": {
+        "code_cells": 3,
+        "original_cell_indices": [
+          2,
+          3,
+          4
+        ],
+        "markdown_headings": [
+          "Train and evaluate"
+        ],
+        "notebook_description": "Explore model training inputs."
+      },
+      "warnings": [
+        "Referenced input not found locally: data/processed/shipments_clean.csv"
+      ],
+      "llm_summary": "This notebook is designed to load and preprocess data for a model training and evaluation process. It reads a CSV file containing shipment data, selects relevant features, and prints the number of features and the length of the target variable."
+    },
+    {
+      "cells": [],
+      "path": "scripts/preprocess.py",
+      "kind": "python",
+      "imports": [
+        "pandas",
+        "pathlib"
+      ],
+      "local_imports": [],
+      "reads": [
+        "data/raw/shipments.csv"
+      ],
+      "writes": [
+        "data/processed/shipments_clean.csv"
+      ],
+      "functions": [
+        "clean_shipments"
+      ],
+      "function_docs": [
+        {
+          "name": "clean_shipments",
+          "signature": "def clean_shipments()",
+          "summary": "Likely purpose: clean shipments (inferred from name; not independently verified). Observable operations: loads input data, cleans or filters records, saves output files. Key calls: Path(), filtered.to_csv(), mkdir(), pd.read_csv(), raw.dropna().",
+          "has_docstring": false,
+          "line": 6,
+          "code_block": null,
+          "reads": [
+            "data/raw/shipments.csv"
+          ],
+          "writes": [
+            "data/processed/shipments_clean.csv"
+          ],
+          "calls": [
+            "Path",
+            "filtered.to_csv",
+            "mkdir",
+            "pd.read_csv",
+            "raw.dropna"
+          ],
+          "complexity_score": 1,
+          "selection_reasons": [
+            "Defines reusable logic"
+          ],
+          "explanation_status": "skipped"
+        }
+      ],
+      "classes": [],
+      "headings": [],
+      "metadata": {
+        "module_docstring": "A simple sample project file. Not executed by the scanner."
+      },
+      "warnings": [],
+      "llm_summary": "This Python script, `preprocess.py`, is designed to clean and process shipment data. It reads a CSV file containing shipment records from the `data/raw` directory, cleans the data by removing rows with missing values in the 'delivered' column, and then saves the cleaned data to a new CSV file in the `data/processed` directory. The script uses the `pandas` library for data manipulation and the `pathlib` library to handle file paths."
+    },
+    {
+      "cells": [],
+      "path": "scripts/train.py",
+      "kind": "python",
+      "imports": [
+        "joblib",
+        "pandas",
+        "sklearn"
+      ],
+      "local_imports": [],
+      "reads": [
+        "data/processed/shipments_clean.csv"
+      ],
+      "writes": [
+        "models/delivery_model.joblib"
+      ],
+      "functions": [
+        "train_model"
+      ],
+      "function_docs": [
+        {
+          "name": "train_model",
+          "signature": "def train_model()",
+          "summary": "Likely purpose: train model (inferred from name; not independently verified). Observable operations: loads input data, fits a model or transformer, saves output files. Key calls: LogisticRegression(), fit(), joblib.dump(), pd.read_csv().",
+          "has_docstring": false,
+          "line": 7,
+          "code_block": null,
+          "reads": [
+            "data/processed/shipments_clean.csv"
+          ],
+          "writes": [
+            "models/delivery_model.joblib"
+          ],
+          "calls": [
+            "LogisticRegression",
+            "fit",
+            "joblib.dump",
+            "pd.read_csv"
+          ],
+          "complexity_score": 6,
+          "selection_reasons": [
+            "Defines reusable logic",
+            "Trains, predicts, evaluates, or updates a model"
+          ],
+          "explanation_status": "explained",
+          "llm_explanation": "This function trains a logistic regression model to predict whether shipments are delivered based on the distance in kilometers. It reads a CSV file containing shipment data, extracts features and labels, fits a logistic regression model to the data, and saves the trained model to a file using joblib. The function assumes that the CSV file is located in the 'data/processed' directory and that the model is saved in the 'models' directory.}"
+        }
+      ],
+      "classes": [],
+      "headings": [],
+      "metadata": {
+        "module_docstring": "Fake training script to demonstrate static reads and model artifact writes."
+      },
+      "warnings": [
+        "Referenced input not found locally: data/processed/shipments_clean.csv"
+      ],
+      "llm_summary": "This Python script, `train.py`, is designed to train a logistic regression model to predict whether shipments are delivered based on the distance in kilometers. The script reads a CSV file containing shipment data, extracts features and labels, fits a logistic regression model to the data, and saves the trained model to a file using the joblib library. The script assumes that the CSV file is located in the 'data/processed' directory and that the model is saved in the 'models' directory."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n_895a73511b70",
+      "kind": "dataset",
+      "label": "data/processed/shipments_clean.csv",
+      "exists": false
+    },
+    {
+      "id": "n_2336e748e143",
+      "kind": "dataset",
+      "label": "data/raw/shipments.csv",
+      "exists": true
+    },
+    {
+      "id": "n_9f529355fc5a",
+      "kind": "dataset",
+      "label": "models/delivery_model.joblib",
+      "exists": false
+    },
+    {
+      "id": "n_b6e6f2eb37bd",
+      "kind": "notebook",
+      "label": "notebooks/01_explore.ipynb",
+      "exists": true
+    },
+    {
+      "id": "n_3b414e11a3ee",
+      "kind": "notebook",
+      "label": "notebooks/02_model.ipynb",
+      "exists": true
+    },
+    {
+      "id": "n_fd45c623b72c",
+      "kind": "package",
+      "label": "joblib",
+      "exists": true
+    },
+    {
+      "id": "n_8f06f4d0c0e1",
+      "kind": "package",
+      "label": "pandas",
+      "exists": true
+    },
+    {
+      "id": "n_a9fb802258f9",
+      "kind": "package",
+      "label": "sklearn",
+      "exists": true
+    },
+    {
+      "id": "n_c8a96eb4d8d8",
+      "kind": "python",
+      "label": "scripts/preprocess.py",
+      "exists": true
+    },
+    {
+      "id": "n_b54f2171b5af",
+      "kind": "python",
+      "label": "scripts/train.py",
+      "exists": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "n_2336e748e143",
+      "target": "n_b6e6f2eb37bd",
+      "relation": "reads"
+    },
+    {
+      "source": "n_2336e748e143",
+      "target": "n_c8a96eb4d8d8",
+      "relation": "reads"
+    },
+    {
+      "source": "n_3b414e11a3ee",
+      "target": "n_8f06f4d0c0e1",
+      "relation": "imports"
+    },
+    {
+      "source": "n_3b414e11a3ee",
+      "target": "n_b54f2171b5af",
+      "relation": "imports"
+    },
+    {
+      "source": "n_895a73511b70",
+      "target": "n_3b414e11a3ee",
+      "relation": "reads"
+    },
+    {
+      "source": "n_895a73511b70",
+      "target": "n_b54f2171b5af",
+      "relation": "reads"
+    },
+    {
+      "source": "n_b54f2171b5af",
+      "target": "n_8f06f4d0c0e1",
+      "relation": "imports"
+    },
+    {
+      "source": "n_b54f2171b5af",
+      "target": "n_9f529355fc5a",
+      "relation": "writes"
+    },
+    {
+      "source": "n_b54f2171b5af",
+      "target": "n_a9fb802258f9",
+      "relation": "imports"
+    },
+    {
+      "source": "n_b54f2171b5af",
+      "target": "n_fd45c623b72c",
+      "relation": "imports"
+    },
+    {
+      "source": "n_b6e6f2eb37bd",
+      "target": "n_8f06f4d0c0e1",
+      "relation": "imports"
+    },
+    {
+      "source": "n_b6e6f2eb37bd",
+      "target": "n_c8a96eb4d8d8",
+      "relation": "imports"
+    },
+    {
+      "source": "n_c8a96eb4d8d8",
+      "target": "n_895a73511b70",
+      "relation": "writes"
+    },
+    {
+      "source": "n_c8a96eb4d8d8",
+      "target": "n_8f06f4d0c0e1",
+      "relation": "imports"
+    }
+  ],
+  "declared_dependencies": [
+    "joblib",
+    "pandas",
+    "scikit-learn"
+  ],
+  "third_party_imports": [
+    "joblib",
+    "pandas",
+    "sklearn"
+  ],
+  "potentially_undeclared": [],
+  "notebook_flow": [
+    {
+      "source": "notebooks/01_explore.ipynb",
+      "target": "notebooks/02_model.ipynb",
+      "reason": "imports scripts/preprocess.py, which may produce data read by next notebook",
+      "kind": "possible_handoff",
+      "label": "possible handoff"
+    }
+  ],
+  "warnings": [
+    "notebooks/02_model.ipynb: Referenced input not found locally: data/processed/shipments_clean.csv",
+    "scripts/train.py: Referenced input not found locally: data/processed/shipments_clean.csv"
+  ],
+  "llm_model": "qwen2.5-coder:3b",
+  "llm_warnings": [],
+  "llm_project_summary": "This project involves exploring and cleaning shipment data, then preprocessing and training a logistic regression model to predict shipment delivery based on distance. The workflow includes loading raw data, cleaning it, and then using the cleaned data to train a model. The project uses Jupyter Notebooks for data exploration and preprocessing, and Python scripts for data manipulation and model training. The project assumes that the data is stored in CSV files and that the model is saved using joblib. The project is designed to help new engineers understand the data-to-model workflow and the role of Jupyter Notebooks and Python scripts in data science projects."
+}
